@@ -1,0 +1,172 @@
+.booking-page {
+  min-height: 100vh;
+  padding: 30px;
+  color: white;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+    url("./assets/bgmovie.jpg") center / cover no-repeat;
+}
+
+.booking-page h1 {
+  text-align: center;
+  color: orange;
+  text-transform: uppercase;
+}
+
+.booking-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+.seat-list {
+  text-align: center;
+  overflow-x: auto;
+}
+
+.booking-summary {
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+}
+
+.screen {
+  margin: 0 auto 25px;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: 30px repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  min-width: 500px;
+}
+
+.seat-row .ghe,
+.seat-row .rowNumber {
+  width: 100%;
+  margin: 0;
+}
+
+.seat-row .rowNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.seat-row .firstChar {
+  margin: 0;
+  font-size: 20px;
+}
+
+.ghe:not(:disabled) {
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .booking-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ghe:disabled {
+  background-color: orange;
+  color: black;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.booking-summary h2 {
+  margin-top: 0;
+}
+
+.seat-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.seat-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  border-radius: 4px;
+}
+
+.legend-box.booked {
+  background-color: orange;
+}
+
+.legend-box.selected {
+  background-color: rgb(109, 238, 109);
+}
+
+.legend-box.available {
+  background-color: white;
+  border: 2px solid orange;
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.booking-table th,
+.booking-table td {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 12px;
+  text-align: center;
+}
+
+.booking-table th {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.booking-table tfoot {
+  color: orange;
+  font-weight: bold;
+}
+
+.remove-seat {
+  background: transparent;
+  color: #ff5555;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.remove-seat:hover {
+  color: white;
+}
+
+.confirm-booking {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: orange;
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.confirm-booking:hover:not(:disabled) {
+  background-color: #ffc04d;
+}
+
+.confirm-booking:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
